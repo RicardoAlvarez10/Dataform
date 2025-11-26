@@ -1,0 +1,34 @@
+config {
+    type: "operations",
+    schema: "fpl_Data",
+    name: "Users",
+    database: (databases.raw),
+    hasOutput: true
+}
+
+CREATE TABLE IF NOT EXISTS
+  ${databases.raw}.fpl_Data.Users ( 
+    id INT64 OPTIONS(description="Unique user identifier"),
+    email STRING OPTIONS(description="User email"),
+    username STRING OPTIONS(description="Username"),
+    password STRING OPTIONS(description="User password (sensitive)"),
+    phone STRING OPTIONS(description="User phone number"),
+    __v INT64 OPTIONS(description="Version key from source API"),
+    load_timestamp TIMESTAMP OPTIONS(description="Data loading timestamp"),
+    
+    address STRUCT< 
+        city STRING,
+        street STRING,
+        number INT64,
+        zipcode STRING,
+        geolocation STRUCT< 
+            lat STRING,
+            long STRING 
+        > 
+    > , 
+    
+    name STRUCT< 
+        firstname STRING,
+        lastname STRING 
+    >
+);
